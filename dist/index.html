@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10191a">
+  <meta name="description" content="Explore Blackpine, a pixel-art wilderness survival game. Gather resources, craft supplies, and build a camp before nightfall.">
+  <title>Blackpine · Wilderness Survival</title>
+  <link rel="icon" href="assets/pine.png">
+  <link rel="preload" as="font" href="assets/plex.woff" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <h1 class="brand" aria-label="Blackpine — Wilderness survival">
+      <img class="brand-pine" src="assets/pine.png" alt="">
+      <span class="brand-type"><img class="wordmark" src="assets/wordmark.png" alt="Blackpine"><span class="subtitle">Wilderness survival</span></span>
+    </h1>
+    <nav class="tools" aria-label="Game menus">
+      <button class="nav-btn" data-open="inventory" title="Inventory (Tab)"><i data-icon="bag"></i><span>Inventory</span><kbd>Tab</kbd></button>
+      <button class="nav-btn" data-open="crafting" title="Crafting (C)"><i data-icon="hammer"></i><span>Crafting</span><kbd>C</kbd></button>
+      <span class="nav-divider"></span>
+      <button class="nav-btn pause-btn" data-open="pause" aria-label="Pause game" title="Pause (Esc)"><i data-icon="pause"></i></button>
+    </nav>
+  </header>
+  <main id="scene" aria-label="Wilderness game world">
+    <canvas id="terrain" tabindex="0" aria-label="Blackpine forest. Use WASD or arrow keys to move, E to gather, or click the terrain."></canvas>
+    <div class="field-hud">
+      <div class="day-panel panel"><i data-icon="sun" id="weather-icon"></i><b id="day">Day 01</b><span class="day-divider"></span><time id="clock">08:24</time></div>
+      <section class="objective panel" aria-label="Current objective">
+        <div class="hud-label"><i data-icon="flag"></i> Field objective</div>
+        <h2 id="objective-title">Establish a camp</h2>
+        <div id="objectives"></div>
+      </section>
+    </div>
+    <button id="minimap-button" data-open="map" class="map-panel panel" title="Open area map (M)" aria-label="Expand area map">
+      <span class="map-heading"><span class="hud-label"><i data-icon="map"></i> Area map</span><kbd>M</kbd></span>
+      <span class="map-frame"><canvas id="minimap" aria-hidden="true"></canvas></span>
+      <span class="map-location"><i data-icon="pin"></i> Pinewood Basin</span>
+    </button>
+    <div id="world-prompt" hidden><kbd>E</kbd><span></span></div>
+    <div id="notification" role="status" aria-live="polite" hidden></div>
+    <section class="vitals panel" aria-label="Survival vitals">
+      <div class="hud-label"><i data-icon="pulse"></i> Vitals</div>
+      <div class="vital" data-stat="health"><i data-icon="heart"></i><span class="stat-label">Health</span><span class="meter"><b></b></span><strong>100</strong></div>
+      <div class="vital" data-stat="hunger"><i data-icon="food"></i><span class="stat-label">Hunger</span><span class="meter"><b></b></span><strong>84</strong></div>
+      <div class="vital" data-stat="thirst"><i data-icon="drop"></i><span class="stat-label">Thirst</span><span class="meter"><b></b></span><strong>72</strong></div>
+    </section>
+    <div class="quick-access"><div id="hotbar" role="group" aria-label="Equipment hotbar"></div><div class="equipped-name"><span></span><b id="equipped">Stone hatchet</b></div></div>
+    <button class="touch-action" id="touch-use" title="Use equipped item" aria-label="Use equipped item"><i data-icon="hand"></i>Use</button>
+    <div id="dialog-layer" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"></section></div>
+  </main>
+  <footer class="controlbar">
+    <div class="key-guide" aria-label="Game controls">
+      <span class="control"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Move</span>
+      <span class="control"><kbd>E</kbd>Interact</span>
+      <span class="control"><kbd>1–6</kbd>Hotbar</span>
+      <span class="control"><kbd>M</kbd>Map</span>
+      <span class="control hide-narrow"><kbd>Esc</kbd>Pause</span>
+    </div>
+    <span class="touch-guide">Tap to move or gather</span>
+    <div class="footer-buttons">
+      <button id="help-btn" data-open="help" aria-label="Show controls" title="Controls (?)"><i data-icon="help"></i></button>
+      <span class="foot-divider"></span>
+      <button id="sound" aria-pressed="false"><i data-icon="sound-off"></i><span>Sound off</span></button>
+    </div>
+  </footer>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
